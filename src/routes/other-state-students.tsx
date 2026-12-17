@@ -9,7 +9,7 @@ const config: AudienceConfig = {
     "From Tamil Nadu, Karnataka, Maharashtra, Delhi or anywhere in India? We help students from other states find the right college in Kerala across Engineering, Nursing, Medical and Allied Health, Arts & Science, Management and more, and guide you through every admission step.",
   metaTitle: "Study in Kerala for Students from Other States | Study in Keralam",
   description:
-    "Admission guidance for students from other Indian states who want to study in Kerala: Engineering, Nursing, Arts & Science, Management and more. Free counselling by Quilon Educational Consultancy.",
+    "Study in Kerala from another state: Engineering, Nursing, Arts & Science and more. Free admission counselling by Quilon Educational Consultancy.",
   points: [
     { t: "Colleges across 14 districts", d: "Compare colleges in Thiruvananthapuram, Kochi, Kozhikode, Kottayam and every other district." },
     { t: "Clear eligibility guidance", d: "We explain entrance exams, marks and documents needed for students coming from outside Kerala." },
