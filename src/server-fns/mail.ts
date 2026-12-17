@@ -158,11 +158,15 @@ type ConsultationInput = {
   institutionType: string;
   entranceCoaching: boolean;
   hostelGuidance: boolean;
+  website?: string;
 };
 
 export const sendConsultation = createServerFn({ method: "POST" })
   .validator((data: ConsultationInput) => data)
   .handler(async ({ data }) => {
+    // Spam trap: real visitors never see or fill this hidden field.
+    if (oneLine(data.website, 100)) return { success: true };
+
     const name = oneLine(data.name, 100);
     const phone = cleanPhone(data.phone);
     const email = oneLine(data.email, 120).toLowerCase();
@@ -297,11 +301,15 @@ type ContactInput = {
   email: string;
   phone: string;
   message: string;
+  website?: string;
 };
 
 export const sendContact = createServerFn({ method: "POST" })
   .validator((data: ContactInput) => data)
   .handler(async ({ data }) => {
+    // Spam trap: real visitors never see or fill this hidden field.
+    if (oneLine(data.website, 100)) return { success: true };
+
     const name = oneLine(data.name, 100);
     const email = oneLine(data.email, 120).toLowerCase();
     const phone = cleanPhone(data.phone);
