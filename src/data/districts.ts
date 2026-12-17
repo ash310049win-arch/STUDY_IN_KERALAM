@@ -18,7 +18,7 @@ export type DistrictData = {
   categories: Category[];
 };
 
-export const districtsData: DistrictData[] = [
+const baseDistricts: DistrictData[] = [
   {
     name: "Thiruvananthapuram",
     slug: "thiruvananthapuram",
@@ -626,6 +626,261 @@ export const districtsData: DistrictData[] = [
     ],
   },
 ];
+
+// Updated Engineering and Arts & Science college lists for every district.
+// They replace the older lists of those two categories on the district pages and on the map.
+const collegeUpdates: Record<string, { engineering: College[]; arts: College[] }> = {
+  thiruvananthapuram: {
+    engineering: [
+      { name: "College of Engineering Trivandrum", type: "Government", note: "Established 1939" },
+      { name: "Government Engineering College Barton Hill", type: "Government" },
+      { name: "Sree Chitra Thirunal College of Engineering", type: "Government" },
+      { name: "LBS Institute of Technology for Women, Poojappura", type: "Government" },
+      { name: "College of Engineering Attingal", type: "Government" },
+      { name: "Indian Institute of Space Science and Technology (IIST)", type: "Autonomous", note: "Institute of National Importance" },
+      { name: "Mar Baselios College of Engineering & Technology", type: "Private" },
+      { name: "Marian Engineering College, Menamkulam", type: "Private" },
+      { name: "Mohandas College of Engineering & Technology, Nedumangad", type: "Private" },
+      { name: "S-VYASA Deemed to be University, Nedumangad", type: "Private", note: "NAAC A+" },
+    ],
+    arts: [
+      { name: "University College Thiruvananthapuram", type: "Government", note: "Established 1866" },
+      { name: "Government College for Women, Vazhuthacaud", type: "Government" },
+      { name: "Government Arts College Thiruvananthapuram", type: "Government" },
+      { name: "Mar Ivanios College, Nalanchira", type: "Aided" },
+      { name: "All Saints' College", type: "Aided" },
+      { name: "St. Xavier's College, Thumba", type: "Aided" },
+      { name: "Loyola College of Social Sciences", type: "Aided" },
+      { name: "NSS College for Women, Neeramankara", type: "Aided" },
+      { name: "Sree Narayana College, Varkala", type: "Aided" },
+    ],
+  },
+  kollam: {
+    engineering: [
+      { name: "TKM College of Engineering, Karicode", type: "Aided" },
+      { name: "College of Engineering Karunagappally", type: "Government" },
+      { name: "Baselios Mathews II College of Engineering, Sasthamcotta", type: "Private" },
+      { name: "Travancore Engineering College, Oyoor", type: "Private" },
+      { name: "Younus College of Engineering & Technology", type: "Private" },
+      { name: "TKM Institute of Technology, Ezhukone", type: "Private" },
+    ],
+    arts: [
+      { name: "Sree Narayana College Kollam", type: "Aided" },
+      { name: "Fatima Mata National College", type: "Aided" },
+      { name: "Sree Narayana College for Women, Kollam", type: "Aided" },
+      { name: "TKM College of Arts & Science", type: "Aided" },
+      { name: "Sree Narayana College, Chathannoor", type: "Aided" },
+      { name: "Sree Narayana College, Punalur", type: "Aided" },
+      { name: "St. Gregorios College, Kottarakara", type: "Aided" },
+      { name: "Devaswom Board College, Sasthamcotta", type: "Aided" },
+    ],
+  },
+  pathanamthitta: {
+    engineering: [
+      { name: "College of Engineering Adoor", type: "Government" },
+      { name: "Mount Zion College of Engineering, Kadammanitta", type: "Private" },
+      { name: "Musaliar College of Engineering & Technology", type: "Private" },
+      { name: "Sree Narayana Institute of Technology, Adoor", type: "Private" },
+    ],
+    arts: [
+      { name: "Catholicate College, Pathanamthitta", type: "Aided" },
+      { name: "St. Thomas College, Ranni", type: "Aided" },
+      { name: "NSS College, Pandalam", type: "Aided", note: "Established 1950" },
+      { name: "St. Cyril's College, Adoor", type: "Aided" },
+      { name: "Mar Thoma College, Thiruvalla", type: "Aided" },
+    ],
+  },
+  alappuzha: {
+    engineering: [
+      { name: "College of Engineering Chengannur", type: "Government" },
+      { name: "College of Engineering Cherthala", type: "Government" },
+      { name: "Sree Buddha College of Engineering, Pattoor", type: "Private" },
+    ],
+    arts: [
+      { name: "SD College Alappuzha", type: "Aided" },
+      { name: "Sree Narayana College, Cherthala", type: "Aided" },
+      { name: "Christian College, Chengannur", type: "Aided" },
+      { name: "St. Michael's College, Cherthala", type: "Aided" },
+      { name: "Bishop Moore College, Mavelikara", type: "Aided" },
+    ],
+  },
+  kottayam: {
+    engineering: [
+      { name: "Rajiv Gandhi Institute of Technology, Pampady", type: "Government" },
+      { name: "College of Engineering Kidangoor", type: "Government" },
+      { name: "Saintgits College of Engineering, Pathamuttom", type: "Private" },
+      { name: "Amal Jyothi College of Engineering, Koovappally", type: "Private" },
+      { name: "Mangalam College of Engineering, Ettumanoor", type: "Private", note: "NAAC A Grade" },
+      { name: "St. Joseph's College of Engineering & Technology, Palai", type: "Private" },
+      { name: "Kottayam Institute of Technology & Science", type: "Private" },
+    ],
+    arts: [
+      { name: "CMS College Kottayam", type: "Aided", note: "Established 1817" },
+      { name: "Baselius College, Kottayam", type: "Aided" },
+      { name: "St. Berchmans College, Changanassery", type: "Aided" },
+      { name: "Assumption College, Changanassery", type: "Aided" },
+      { name: "Deva Matha College, Kuravilangad", type: "Aided" },
+      { name: "St. Thomas College, Palai", type: "Aided" },
+      { name: "Alphonsa College, Palai", type: "Aided" },
+      { name: "KE College, Mannanam", type: "Aided" },
+      { name: "NSS Hindu College, Changanassery", type: "Aided" },
+    ],
+  },
+  idukki: {
+    engineering: [
+      { name: "Government Engineering College Idukki, Painavu", type: "Government" },
+      { name: "Mar Baselios Christian College of Engineering & Technology, Kuttikkanam", type: "Private" },
+    ],
+    arts: [
+      { name: "Newman College, Thodupuzha", type: "Aided" },
+      { name: "Marian College Kuttikkanam", type: "Autonomous" },
+      { name: "Government College Kattappana", type: "Government" },
+      { name: "Government College Munnar", type: "Government" },
+    ],
+  },
+  ernakulam: {
+    engineering: [
+      { name: "Cochin University of Science & Technology (CUSAT)", type: "Autonomous" },
+      { name: "Government Model Engineering College, Thrikkakara", type: "Government" },
+      { name: "Mar Athanasius College of Engineering, Kothamangalam", type: "Aided" },
+      { name: "Rajagiri School of Engineering & Technology", type: "Private" },
+      { name: "Federal Institute of Science & Technology (FISAT), Angamaly", type: "Private" },
+      { name: "SCMS School of Engineering & Technology, Karukutty", type: "Private" },
+      { name: "Toc H Institute of Science & Technology, Arakunnam", type: "Private" },
+      { name: "Viswajyothi College of Engineering & Technology, Muvattupuzha", type: "Private" },
+    ],
+    arts: [
+      { name: "Maharaja's College, Ernakulam", type: "Government", note: "Established 1875" },
+      { name: "St. Teresa's College, Ernakulam", type: "Aided" },
+      { name: "St. Albert's College, Ernakulam", type: "Aided" },
+      { name: "Sacred Heart College, Thevara", type: "Aided" },
+      { name: "Union Christian College, Aluva", type: "Aided" },
+      { name: "Bharata Mata College, Thrikkakara", type: "Aided" },
+      { name: "Nirmala College, Muvattupuzha", type: "Aided" },
+      { name: "Mar Athanasius College, Kothamangalam", type: "Aided" },
+    ],
+  },
+  thrissur: {
+    engineering: [
+      { name: "Government Engineering College Thrissur", type: "Government", note: "Established 1957" },
+      { name: "Jyothi Engineering College, Cheruthuruthy", type: "Private" },
+      { name: "Sahrdaya College of Engineering & Technology, Kodakara", type: "Private" },
+      { name: "Vidya Academy of Science & Technology, Thalakkottukara", type: "Private" },
+      { name: "IES College of Engineering, Chittilappilly", type: "Private" },
+      { name: "MET's School of Engineering, Mala", type: "Private" },
+    ],
+    arts: [
+      { name: "St. Thomas College, Thrissur", type: "Aided" },
+      { name: "Sree Kerala Varma College, Thrissur", type: "Aided" },
+      { name: "Vimala College, Thrissur", type: "Aided" },
+      { name: "St. Mary's College, Thrissur", type: "Aided" },
+      { name: "Christ College, Irinjalakuda", type: "Aided" },
+      { name: "St. Joseph's College, Irinjalakuda", type: "Aided" },
+      { name: "Little Flower College, Guruvayur", type: "Aided" },
+      { name: "Sree Narayana College, Nattika", type: "Aided" },
+    ],
+  },
+  palakkad: {
+    engineering: [
+      { name: "IIT Palakkad", type: "Autonomous", note: "Institute of National Importance" },
+      { name: "Government Engineering College Sreekrishnapuram", type: "Government" },
+      { name: "NSS College of Engineering, Palakkad", type: "Aided" },
+      { name: "Ahalia School of Engineering & Technology, Kozhippara", type: "Private" },
+      { name: "Jawaharlal College of Engineering & Technology, Lakkidi", type: "Private" },
+    ],
+    arts: [
+      { name: "Government Victoria College, Palakkad", type: "Government", note: "Established 1874" },
+      { name: "Government College Chittur", type: "Government" },
+      { name: "NSS College, Ottapalam", type: "Aided" },
+      { name: "Mercy College, Palakkad", type: "Aided" },
+      { name: "MES Kalladi College, Mannarkkad", type: "Aided" },
+      { name: "Sree Neelakanta Government Sanskrit College, Pattambi", type: "Government" },
+    ],
+  },
+  malappuram: {
+    engineering: [
+      { name: "MES College of Engineering, Kuttippuram", type: "Private" },
+      { name: "MEA Engineering College, Perinthalmanna", type: "Private" },
+      { name: "Calicut University Institute of Engineering & Technology, Thenhipalam", type: "Autonomous" },
+    ],
+    arts: [
+      { name: "University of Calicut, Thenhipalam", type: "Autonomous", note: "State university" },
+      { name: "Government College Malappuram", type: "Government" },
+      { name: "Government College Kondotty", type: "Government" },
+      { name: "PSMO College, Tirurangadi", type: "Aided" },
+      { name: "MES Ponnani College", type: "Aided" },
+      { name: "Sullamussalam Science College, Areekode", type: "Aided" },
+    ],
+  },
+  kozhikode: {
+    engineering: [
+      { name: "National Institute of Technology Calicut (NIT Calicut)", type: "Autonomous", note: "Institute of National Importance" },
+      { name: "Government Engineering College Kozhikode", type: "Government" },
+      { name: "KMCT College of Engineering, Manassery", type: "Private" },
+      { name: "AWH Engineering College, Kuttikkattoor", type: "Private" },
+    ],
+    arts: [
+      { name: "Zamorin's Guruvayurappan College", type: "Aided" },
+      { name: "Farook College, Feroke", type: "Aided" },
+      { name: "Providence Women's College", type: "Aided" },
+      { name: "Malabar Christian College", type: "Aided" },
+      { name: "St. Joseph's College, Devagiri", type: "Aided" },
+      { name: "Government Arts & Science College, Meenchanda", type: "Government" },
+      { name: "Madappally College, Vatakara", type: "Government" },
+    ],
+  },
+  wayanad: {
+    engineering: [
+      { name: "Government Engineering College Wayanad, Mananthavady", type: "Government" },
+    ],
+    arts: [
+      { name: "Government College Mananthavady", type: "Government" },
+      { name: "Mary Matha College, Mananthavady", type: "Aided" },
+      { name: "NMSM Government College, Kalpetta", type: "Government" },
+      { name: "St. Mary's College, Sulthan Bathery", type: "Aided" },
+    ],
+  },
+  kannur: {
+    engineering: [
+      { name: "Government Engineering College Kannur", type: "Government" },
+      { name: "College of Engineering Thalassery", type: "Government" },
+      { name: "Vimal Jyothi Engineering College, Chemperi", type: "Private" },
+    ],
+    arts: [
+      { name: "Government Brennen College, Thalassery", type: "Government" },
+      { name: "Sir Syed College, Taliparamba", type: "Aided" },
+      { name: "Payyanur College", type: "Aided" },
+      { name: "Sree Narayana College, Kannur", type: "Aided" },
+      { name: "Mahatma Gandhi College, Iritty", type: "Aided" },
+    ],
+  },
+  kasaragod: {
+    engineering: [
+      { name: "LBS College of Engineering, Povval", type: "Government" },
+    ],
+    arts: [
+      { name: "Government College Kasaragod", type: "Government" },
+      { name: "Nehru Arts & Science College, Kanhangad", type: "Aided" },
+      { name: "Central University of Kerala, Periye", type: "Autonomous" },
+      { name: "St. Pius X College, Rajapuram", type: "Aided" },
+      { name: "Government College Madikai", type: "Government" },
+    ],
+  },
+};
+
+export const districtsData: DistrictData[] = baseDistricts.map((d) => {
+  const u = collegeUpdates[d.slug];
+  if (!u) return d;
+  const others = d.categories.filter((c) => c.name !== "Engineering" && c.name !== "Arts & Science");
+  return {
+    ...d,
+    categories: [
+      { name: "Engineering", colleges: u.engineering },
+      { name: "Arts & Science", colleges: u.arts },
+      ...others,
+    ],
+  };
+});
 
 export function getDistrictBySlug(slug: string): DistrictData | undefined {
   return districtsData.find((d) => d.slug === slug);
