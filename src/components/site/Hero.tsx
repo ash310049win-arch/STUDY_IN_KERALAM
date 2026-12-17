@@ -10,6 +10,8 @@ export function Hero() {
         alt="Students walking toward a university building in Kerala"
         width={1920}
         height={1200}
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
       <div className="absolute inset-0 bg-ink/30" />
