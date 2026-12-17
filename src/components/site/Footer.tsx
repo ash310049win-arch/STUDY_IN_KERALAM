@@ -39,6 +39,16 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href="https://site.quilonconsultancy.in/riasec-2026-premium-career-test/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-gold"
+                >
+                  Career Test
+                </a>
+              </li>
             </ul>
           </div>
 
