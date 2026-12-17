@@ -1339,7 +1339,7 @@ const otherColleges: Record<string, Category[]> = {
   ],
 };
 
-export const districtsData: DistrictData[] = baseDistricts.map((d) => {
+const mergedDistricts: DistrictData[] = baseDistricts.map((d) => {
   const u = collegeUpdates[d.slug];
   if (!u) return d;
   const h = healthColleges[d.slug];
@@ -1360,6 +1360,19 @@ export const districtsData: DistrictData[] = baseDistricts.map((d) => {
     ],
   };
 });
+
+// Removed on request: all IIM entries and all Government colleges. Empty categories are dropped.
+export const districtsData: DistrictData[] = mergedDistricts.map((d) => ({
+  ...d,
+  categories: d.categories
+    .map((c) => ({
+      ...c,
+      colleges: c.colleges.filter(
+        (col) => col.type !== "Government" && !/\bIIM\b|Indian Institute of Management/i.test(col.name),
+      ),
+    }))
+    .filter((c) => c.colleges.length > 0),
+}));
 
 export function getDistrictBySlug(slug: string): DistrictData | undefined {
   return districtsData.find((d) => d.slug === slug);
