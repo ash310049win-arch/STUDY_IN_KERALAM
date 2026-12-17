@@ -2,6 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { getDistrictBySlug } from "@/data/districts";
+import { BackButton } from "@/components/site/BackButton";
+import { CareerTestCard } from "@/components/site/CareerTestBanner";
 
 const SITE = "https://www.studyinkeralam.in";
 
@@ -80,6 +82,7 @@ function DistrictPage() {
         {/* Header */}
         <section className="bg-offwhite pt-32 pb-16 sm:pt-40 sm:pb-20">
           <div className="mx-auto max-w-5xl px-5 sm:px-8">
+            <BackButton className="mb-6" />
             <span className="eyebrow flex items-center gap-3 text-kerala">
               <span className="gold-rule" />
               District coverage
@@ -186,6 +189,12 @@ function DistrictPage() {
             </div>
           </section>
         ))}
+
+        <section className="bg-ivory pt-14">
+          <div className="mx-auto max-w-5xl px-5 sm:px-8">
+            <CareerTestCard />
+          </div>
+        </section>
 
         {/* CTA */}
         <section className="py-16 sm:py-24">
