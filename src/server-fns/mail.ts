@@ -98,8 +98,7 @@ function layout(opts: { preheader: string; eyebrow: string; heading: string; bod
   <tr><td style="padding:10px 36px 30px;font-size:15px;line-height:1.65;">${opts.body}</td></tr>
   <tr><td style="background:${BRAND.brown};padding:24px 36px;font-size:12px;line-height:1.7;color:rgba(245,240,232,0.78);">
     <div style="color:${BRAND.ivory};font-weight:bold;font-size:13px;">Quilon Educational Consultancy Pvt. Ltd.</div>
-    <div>Head Office: 6/730, Kunnumpurathu Building, Ampalakara P.O., Valakom, Kottarakara, Kollam, Kerala - 691532</div>
-    <div style="margin-top:6px;">Branches: Kottarakara &middot; Kollam &middot; Anchal &middot; Karunagappally &middot; Adimali &middot; Trivandrum</div>
+    <div>Branches: Ampalakara (Head Office) &middot; Kottarakara &middot; Kollam &middot; Anchal &middot; Karunagappally &middot; Adimali &middot; Trivandrum</div>
     <div style="margin-top:6px;">Call <a href="tel:+919497771392" style="color:${BRAND.gold};text-decoration:none;">9497 771 392</a> / <a href="tel:+919207774401" style="color:${BRAND.gold};text-decoration:none;">9207 774 401</a> &middot; Mon&ndash;Sat, 9:30am&ndash;6:30pm</div>
     <div style="margin-top:6px;"><a href="${SITE}" style="color:${BRAND.gold};text-decoration:none;">www.studyinkeralam.in</a></div>
   </td></tr>
