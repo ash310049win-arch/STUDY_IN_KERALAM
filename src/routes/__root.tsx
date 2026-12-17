@@ -14,6 +14,69 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import "../chatbot";
 
+const SITE = "https://www.studyinkeralam.in";
+
+// Sitewide structured data: who we are and where we serve students.
+const siteSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": `${SITE}/#org`,
+      name: "Quilon Educational Consultancy",
+      alternateName: "Study in Keralam",
+      url: `${SITE}/`,
+      logo: `${SITE}/web-app-manifest-512x512.png`,
+      foundingDate: "2012",
+      description:
+        "Admission counselling and application support for Kerala colleges, for students in Kerala, across India and abroad, including Gulf and NRI students.",
+      telephone: "+91-9497771392",
+      email: "info@quilonconsultancy.com",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "6/730, Kunnumpurathu Building, Ampalakara P.O., Valakom",
+        addressLocality: "Kottarakara",
+        addressRegion: "Kerala",
+        postalCode: "691532",
+        addressCountry: "IN",
+      },
+      areaServed: [
+        { "@type": "State", name: "Kerala" },
+        { "@type": "Country", name: "India" },
+        { "@type": "Country", name: "United Arab Emirates" },
+        { "@type": "Country", name: "Saudi Arabia" },
+        { "@type": "Country", name: "Qatar" },
+        { "@type": "Country", name: "Oman" },
+        { "@type": "Country", name: "Kuwait" },
+        { "@type": "Country", name: "Bahrain" },
+      ],
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: "+91-9497771392",
+          contactType: "admissions",
+          areaServed: ["IN", "AE", "SA", "QA", "OM", "KW", "BH"],
+          availableLanguage: ["English", "Malayalam"],
+        },
+      ],
+      sameAs: [
+        "https://www.facebook.com/QuilonEducationalConsultancy",
+        "https://www.instagram.com/quilon_educational_consltancy",
+        "https://www.linkedin.com/company/120934125",
+        "https://www.youtube.com/@quilonconsultancy",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#site`,
+      url: `${SITE}/`,
+      name: "Study in Keralam",
+      publisher: { "@id": `${SITE}/#org` },
+      inLanguage: "en-IN",
+    },
+  ],
+};
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -80,9 +143,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "Quilon Educational Consultancy" },
+      { name: "robots", content: "index,follow,max-image-preview:large" },
+      { name: "theme-color", content: "#4a3328" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:site_name", content: "Study in Keralam" },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:image", content: `${SITE}/web-app-manifest-512x512.png` },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:image", content: `${SITE}/web-app-manifest-512x512.png` },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(siteSchema) }],
     links: [
       {
         rel: "stylesheet",
