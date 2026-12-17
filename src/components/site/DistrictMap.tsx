@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { getDistrictBySlug } from "@/data/districts";
 import bgImg from "@/assets/districts-landscape.jpg";
 
 type District = {
@@ -147,6 +148,11 @@ const keralaOutline =
 export function DistrictMap() {
   const [active, setActive] = useState(6);
   const current = districts[active]!;
+  const detail = getDistrictBySlug(current.slug);
+  const listed = (detail?.categories ?? []).filter(
+    (c) => c.name === "Engineering" || c.name === "Arts & Science",
+  );
+  const tags = Array.from(new Set(["Engineering", "Arts & Science", ...current.courses])).slice(0, 4);
 
   return (
     <section
@@ -378,7 +384,7 @@ export function DistrictMap() {
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              {current.courses.map((c) => (
+              {tags.map((c) => (
                 <span
                   key={c}
                   className="rounded-full px-3 py-1 text-xs font-semibold"
@@ -391,6 +397,28 @@ export function DistrictMap() {
                 </span>
               ))}
             </div>
+
+            {listed.map((cat) => (
+              <div key={cat.name} className="mt-6">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold">
+                  {cat.name} colleges
+                </p>
+                <ul
+                  className="mt-2 space-y-1.5 text-sm"
+                  style={{ color: "oklch(0.965 0.012 85 / 0.85)" }}
+                >
+                  {cat.colleges.slice(0, 5).map((col) => (
+                    <li key={col.name} className="flex gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="mt-[0.6em] h-px w-3 shrink-0 bg-current opacity-50"
+                      />
+                      {col.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
 
             <p
               className="mt-6 border-t pt-6 text-sm leading-relaxed"
