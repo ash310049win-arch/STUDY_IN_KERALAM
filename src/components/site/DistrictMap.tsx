@@ -152,14 +152,14 @@ districts.forEach((d) => {
   }
 });
 
+const DOT_GREEN = "#22c55e";
+
 export function DistrictMap() {
   const [active, setActive] = useState(6);
   const current = districts[active]!;
   const detail = getDistrictBySlug(current.slug);
-  const listed = (detail?.categories ?? []).filter(
-    (c) => ["Engineering", "Arts & Science", "Nursing", "Pharmacy", "Law"].includes(c.name),
-  );
-  const tags = Array.from(new Set(["Engineering", "Arts & Science", "Nursing", "Pharmacy", "Law", ...current.courses])).slice(0, 7);
+  const listed = (detail?.categories ?? []).filter((c) => c.colleges.length > 0);
+  const tags = listed.map((c) => c.name);
 
   return (
     <section
@@ -200,7 +200,7 @@ export function DistrictMap() {
         </div>
 
         {/* Map + detail layout */}
-        <div className="mt-14 grid items-start gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="mt-14 grid items-start gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
           {/* SVG Map */}
           <div className="flex justify-center">
             <div className="relative">
@@ -214,7 +214,7 @@ export function DistrictMap() {
               />
               <svg
                 viewBox={KERALA_VIEWBOX}
-                className="relative h-[420px] w-auto sm:h-[600px]"
+                className="relative h-[540px] w-auto max-w-full sm:h-[700px] lg:h-[780px]"
                 role="img"
                 aria-label="Map of Kerala with the fourteen districts Quilon Educational Consultancy covers"
               >
@@ -271,7 +271,7 @@ export function DistrictMap() {
                             cy={d.y}
                             r={18}
                             fill="none"
-                            stroke="var(--gold)"
+                            stroke={DOT_GREEN}
                             strokeWidth={1.5}
                             opacity={0.5}
                           >
@@ -292,7 +292,7 @@ export function DistrictMap() {
                             cx={d.x}
                             cy={d.y}
                             r={14}
-                            fill="var(--gold)"
+                            fill={DOT_GREEN}
                             opacity={0.18}
                           >
                             <animate
@@ -315,16 +315,16 @@ export function DistrictMap() {
                       <circle
                         cx={d.x}
                         cy={d.y}
-                        r={isActive ? 8 : 5}
-                        fill={isActive ? "var(--gold)" : "var(--ivory)"}
-                        opacity={isActive ? 1 : 0.4}
+                        r={isActive ? 9 : 5.5}
+                        fill={isActive ? DOT_GREEN : "var(--ivory)"}
+                        opacity={isActive ? 1 : 0.55}
                         style={{ transition: "all 250ms ease" }}
                       />
                       {isActive && (
                         <circle
                           cx={d.x}
                           cy={d.y}
-                          r={8}
+                          r={9}
                           fill="none"
                           stroke="var(--ivory)"
                           strokeWidth={2}
@@ -346,7 +346,7 @@ export function DistrictMap() {
                             height={26}
                             rx={6}
                             fill="oklch(0.32 0.045 55 / 0.92)"
-                            stroke="var(--gold)"
+                            stroke={DOT_GREEN}
                             strokeWidth={0.8}
                           />
                           <text
@@ -420,7 +420,7 @@ export function DistrictMap() {
                   className="mt-2 space-y-1.5 text-sm"
                   style={{ color: "oklch(0.965 0.012 85 / 0.85)" }}
                 >
-                  {cat.colleges.slice(0, cat.name === "Engineering" || cat.name === "Arts & Science" ? 5 : 4).map((col) => (
+                  {cat.colleges.slice(0, cat.name === "Engineering" || cat.name === "Arts & Science" ? 5 : 3).map((col) => (
                     <li key={col.name} className="flex gap-2">
                       <span
                         aria-hidden="true"
