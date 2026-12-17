@@ -214,7 +214,7 @@ export function DistrictMap() {
               />
               <svg
                 viewBox={KERALA_VIEWBOX}
-                className="relative h-[540px] w-auto max-w-full sm:h-[700px] lg:h-[780px]"
+                className="relative h-[640px] w-auto max-w-full sm:h-[840px] lg:h-[940px]"
                 role="img"
                 aria-label="Map of Kerala with the fourteen districts Quilon Educational Consultancy covers"
               >
