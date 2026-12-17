@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { getDistrictBySlug } from "@/data/districts";
 import bgImg from "@/assets/districts-landscape.jpg";
+import { KERALA_DISTRICT_SHAPES, KERALA_VIEWBOX } from "@/data/keralaMap";
 
 type District = {
   name: string;
@@ -142,8 +143,14 @@ const districts: District[] = [
   },
 ];
 
-const keralaOutline =
-  "M72 30 C58 60 50 120 52 152 C56 190 68 232 78 320 C86 382 96 436 108 492 C118 548 126 602 138 652 C146 692 152 726 160 756 L176 742 C176 700 180 664 192 636 C204 610 214 574 212 546 C208 512 196 486 196 456 C198 428 214 400 226 380 C234 356 234 336 224 300 C214 266 208 236 206 220 C202 192 190 160 178 140 C164 114 152 92 140 70 C122 48 100 36 72 30 Z";
+// Place each marker at the centre of its real district shape.
+districts.forEach((d) => {
+  const s = KERALA_DISTRICT_SHAPES[d.slug];
+  if (s) {
+    d.x = s[0];
+    d.y = s[1];
+  }
+});
 
 export function DistrictMap() {
   const [active, setActive] = useState(6);
@@ -206,8 +213,8 @@ export function DistrictMap() {
                 }}
               />
               <svg
-                viewBox="0 0 300 790"
-                className="relative h-[440px] w-auto sm:h-[560px]"
+                viewBox={KERALA_VIEWBOX}
+                className="relative h-[420px] w-auto sm:h-[600px]"
                 role="img"
                 aria-label="Map of Kerala with the fourteen districts Quilon Educational Consultancy covers"
               >
@@ -221,24 +228,30 @@ export function DistrictMap() {
                   </filter>
                 </defs>
 
-                {/* Map outline */}
-                <path
-                  d={keralaOutline}
-                  fill="none"
-                  stroke="var(--ivory)"
-                  strokeWidth={2}
-                  strokeLinejoin="round"
-                  opacity={0.35}
-                />
-                <path
-                  d={keralaOutline}
-                  fill="none"
-                  stroke="var(--gold)"
-                  strokeWidth={1.2}
-                  strokeLinejoin="round"
-                  opacity={0.18}
-                  filter="url(#glow)"
-                />
+                {/* Real district shapes */}
+                {districts.map((d, i) => {
+                  const shape = KERALA_DISTRICT_SHAPES[d.slug];
+                  if (!shape) return null;
+                  const isActive = i === active;
+                  return (
+                    <path
+                      key={d.slug}
+                      d={shape[2]}
+                      fill={isActive ? "var(--gold)" : "var(--ivory)"}
+                      fillOpacity={isActive ? 0.32 : 0.1}
+                      stroke="var(--ivory)"
+                      strokeOpacity={isActive ? 0.9 : 0.5}
+                      strokeWidth={isActive ? 1.4 : 0.8}
+                      strokeLinejoin="round"
+                      className="cursor-pointer"
+                      style={{ transition: "fill-opacity 250ms ease, stroke-opacity 250ms ease" }}
+                      onMouseEnter={() => setActive(i)}
+                      onClick={() => setActive(i)}
+                    >
+                      <title>{d.name}</title>
+                    </path>
+                  );
+                })}
 
                 {/* District markers */}
                 {districts.map((d, i) => {
@@ -321,13 +334,13 @@ export function DistrictMap() {
                       )}
 
                       {/* Larger hit target */}
-                      <circle cx={d.x} cy={d.y} r={28} fill="transparent" />
+                      <circle cx={d.x} cy={d.y} r={14} fill="transparent" />
 
                       {/* Tooltip label */}
                       {isActive && (
                         <g>
                           <rect
-                            x={d.x + 14}
+                            x={d.x > 150 ? d.x - 14 - (d.name.length * 7.5 + 16) : d.x + 14}
                             y={d.y - 14}
                             width={d.name.length * 7.5 + 16}
                             height={26}
@@ -337,7 +350,7 @@ export function DistrictMap() {
                             strokeWidth={0.8}
                           />
                           <text
-                            x={d.x + 22}
+                            x={(d.x > 150 ? d.x - 14 - (d.name.length * 7.5 + 16) : d.x + 14) + 8}
                             y={d.y + 3}
                             fill="var(--ivory)"
                             fontSize={11}
