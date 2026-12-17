@@ -40,6 +40,16 @@ export function Footer() {
                 </li>
               ))}
               <li>
+                <Link to="/gulf-nri-students" className="transition-colors hover:text-gold">
+                  Gulf &amp; NRI students
+                </Link>
+              </li>
+              <li>
+                <Link to="/other-state-students" className="transition-colors hover:text-gold">
+                  Other-state students
+                </Link>
+              </li>
+              <li>
                 <a
                   href="https://site.quilonconsultancy.in/riasec-2026-premium-career-test/"
                   target="_blank"
