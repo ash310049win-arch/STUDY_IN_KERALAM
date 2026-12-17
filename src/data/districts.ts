@@ -1028,16 +1028,56 @@ const healthColleges: Record<string, { nursing: College[]; pharmacy: College[] }
   },
 };
 
+// Law colleges per district (replaces older Law lists).
+const lawColleges: Record<string, College[]> = {
+  thiruvananthapuram: [
+    { name: "Government Law College, Thiruvananthapuram", type: "Government" },
+    { name: "Kerala Law Academy Law College, Peroorkada", type: "Private" },
+    { name: "Mar Gregorios College of Law, Nalanchira", type: "Private" },
+    { name: "CSI Institute of Legal Studies, Parassala", type: "Private" },
+  ],
+  kollam: [
+    { name: "Sree Narayana Guru College of Legal Studies, Kollam", type: "Private" },
+  ],
+  pathanamthitta: [
+    { name: "Mount Zion Law College, Kadammanitta", type: "Private" },
+  ],
+  kottayam: [
+    { name: "CSI College for Legal Studies, Ettumanoor", type: "Private" },
+    { name: "St. Dominic's College of Law, Kanjirappally", type: "Private" },
+  ],
+  idukki: [
+    { name: "Al-Azhar Law College, Thodupuzha", type: "Private" },
+  ],
+  ernakulam: [
+    { name: "Government Law College, Ernakulam", type: "Government" },
+    { name: "Bharata Mata School of Legal Studies, Aluva", type: "Private" },
+    { name: "Sree Narayana Law College, Poothotta", type: "Private" },
+  ],
+  thrissur: [
+    { name: "Government Law College, Thrissur", type: "Government" },
+    { name: "AIM College of Law, Thrissur", type: "Private" },
+  ],
+  palakkad: [
+    { name: "Al-Ameen Law College, Palakkad", type: "Private" },
+  ],
+  kozhikode: [
+    { name: "Government Law College, Kozhikode", type: "Government" },
+    { name: "Markaz Law College, Markaz Knowledge City", type: "Private" },
+  ],
+};
+
 export const districtsData: DistrictData[] = baseDistricts.map((d) => {
   const u = collegeUpdates[d.slug];
   if (!u) return d;
   const h = healthColleges[d.slug];
   const others = d.categories.filter(
-    (c) => !["Engineering", "Arts & Science", "Nursing", "Pharmacy"].includes(c.name),
+    (c) => !["Engineering", "Arts & Science", "Nursing", "Pharmacy", "Law"].includes(c.name),
   );
   const health = [
     ...(h && h.nursing.length ? [{ name: "Nursing", colleges: h.nursing }] : []),
     ...(h && h.pharmacy.length ? [{ name: "Pharmacy", colleges: h.pharmacy }] : []),
+    ...(lawColleges[d.slug] ? [{ name: "Law", colleges: lawColleges[d.slug]! }] : []),
   ];
   return {
     ...d,
