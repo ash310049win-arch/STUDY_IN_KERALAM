@@ -10,9 +10,10 @@ import { Proof } from "@/components/site/Proof";
 import { FinalCta } from "@/components/site/FinalCta";
 import { Footer } from "@/components/site/Footer";
 
-const title = "Study in Kerala | Quilon Educational Consultancy";
+const title = "Study in Kerala 2027-28 | Admission Guidance for Kerala Colleges";
 const description =
-  "Kerala college admissions handled with you: entrance exam guidance, seat matching, document checks and deadline tracking from Quilon Educational Consultancy, Kollam.";
+  "Free counselling for Kerala college admissions 2027-28: entrance exams, seat matching, documents. For students in Kerala, across India and abroad, incl. Gulf and NRI.";
+const url = "https://www.studyinkeralam.in/";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,7 +22,9 @@ export const Route = createFileRoute("/")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      { property: "og:url", content: url },
     ],
+    links: [{ rel: "canonical", href: url }],
   }),
   component: Index,
 });
