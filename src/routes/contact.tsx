@@ -4,6 +4,8 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { sendContact } from "@/server-fns/mail";
 import { trackLead } from "@/lib/track";
+import { BackButton } from "@/components/site/BackButton";
+import { CareerTestCard } from "@/components/site/CareerTestBanner";
 import { headOffice, offices } from "@/data/offices";
 
 export const Route = createFileRoute("/contact")({
@@ -69,6 +71,8 @@ function ContactPage() {
       <Nav />
       <main className="pt-28 pb-20 sm:pt-36 sm:pb-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <BackButton className="mb-6" />
+
           {/* Header */}
           <div className="max-w-2xl">
             <span className="eyebrow flex items-center gap-3 text-kerala">
@@ -325,6 +329,8 @@ function ContactPage() {
                   Closed on Sundays and public holidays
                 </p>
               </div>
+
+              <CareerTestCard />
 
               {/* Back to home */}
               <Link
