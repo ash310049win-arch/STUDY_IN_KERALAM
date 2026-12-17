@@ -868,15 +868,183 @@ const collegeUpdates: Record<string, { engineering: College[]; arts: College[] }
   },
 };
 
+// Nursing and Pharmacy colleges per district (replaces older Nursing / Pharmacy lists).
+const healthColleges: Record<string, { nursing: College[]; pharmacy: College[] }> = {
+  thiruvananthapuram: {
+    nursing: [
+      { name: "College of Nursing, Government Medical College Thiruvananthapuram", type: "Government" },
+      { name: "Dr. Somervell Memorial CSI Medical College, Karakonam", type: "Private" },
+      { name: "NIMS College of Nursing, Neyyattinkara", type: "Private" },
+      { name: "Sree Gokulam Nursing College, Venjaramoodu", type: "Private" },
+      { name: "SP Fort College of Nursing", type: "Private" },
+    ],
+    pharmacy: [
+      { name: "College of Pharmaceutical Sciences, Government Medical College", type: "Government" },
+      { name: "Mar Dioscorus College of Pharmacy, Sreekariyam", type: "Private" },
+    ],
+  },
+  kollam: {
+    nursing: [
+      { name: "Government College of Nursing, Parippally", type: "Government" },
+      { name: "Azeezia College of Nursing, Meeyannoor", type: "Private" },
+      { name: "Bishop Benziger College of Nursing", type: "Private" },
+      { name: "Holy Cross College of Nursing", type: "Private" },
+      { name: "St. Joseph's College of Nursing, Anchal", type: "Private" },
+      { name: "Travancore College of Nursing", type: "Private" },
+      { name: "Parabrahma College of Nursing, Oachira", type: "Private" },
+    ],
+    pharmacy: [
+
+    ],
+  },
+  pathanamthitta: {
+    nursing: [
+      { name: "Government College of Nursing, Pathanamthitta", type: "Government" },
+      { name: "Archana College of Nursing, Pandalam", type: "Private" },
+      { name: "St. Gregorios College of Nursing", type: "Private" },
+    ],
+    pharmacy: [
+      { name: "Pushpagiri College of Pharmacy, Perumthuruthy, Thiruvalla", type: "Private" },
+      { name: "Nazareth College of Pharmacy, Othera, Thiruvalla", type: "Private" },
+    ],
+  },
+  alappuzha: {
+    nursing: [
+      { name: "Government College of Nursing, Alappuzha", type: "Government" },
+    ],
+    pharmacy: [
+      { name: "St. Joseph's College of Pharmacy, Cherthala", type: "Private" },
+    ],
+  },
+  kottayam: {
+    nursing: [
+      { name: "School of Medical Education (SME) College of Nursing, MG University", type: "Government" },
+      { name: "St. Thomas College of Nursing", type: "Private" },
+      { name: "BCF College of Nursing, Vaikom", type: "Private" },
+    ],
+    pharmacy: [
+      { name: "School of Medical Education, Mahatma Gandhi University", type: "Government" },
+    ],
+  },
+  idukki: {
+    nursing: [
+      { name: "Government College of Nursing, Idukki", type: "Government" },
+      { name: "Holy Family College of Nursing", type: "Private" },
+      { name: "St. John's College of Nursing", type: "Private" },
+    ],
+    pharmacy: [
+      { name: "Al-Azhar College of Pharmacy, Thodupuzha", type: "Private" },
+    ],
+  },
+  ernakulam: {
+    nursing: [
+      { name: "Government College of Nursing, Kalamassery", type: "Government" },
+      { name: "MOSC Nursing College, Kolenchery", type: "Private" },
+      { name: "St. Joseph's College of Nursing, Kothamangalam", type: "Private" },
+    ],
+    pharmacy: [
+      { name: "Nirmala College of Pharmacy, Muvattupuzha", type: "Private" },
+      { name: "KMP College of Pharmacy, Perumbavoor", type: "Private" },
+    ],
+  },
+  thrissur: {
+    nursing: [
+      { name: "Jubilee Mission College of Nursing", type: "Private" },
+      { name: "Elite College of Nursing", type: "Private" },
+      { name: "Snehodaya College of Nursing", type: "Private" },
+      { name: "St. James' College of Nursing, Chalakudy", type: "Private" },
+      { name: "Amala College of Nursing", type: "Private" },
+    ],
+    pharmacy: [
+      { name: "Nirmala College of Health Science, Chalakudy", type: "Private" },
+      { name: "Kerala Academy of Pharmacy, Medical College", type: "Private" },
+    ],
+  },
+  palakkad: {
+    nursing: [
+      { name: "Government College of Nursing, Palakkad", type: "Government" },
+      { name: "Ahalia College of Nursing", type: "Private" },
+      { name: "Crescent College of Nursing", type: "Private" },
+    ],
+    pharmacy: [
+      { name: "KTN College of Pharmacy, Ottapalam", type: "Private" },
+      { name: "Karuna Medical College, Chittur", type: "Private" },
+    ],
+  },
+  malappuram: {
+    nursing: [
+      { name: "Government College of Nursing, Manjeri", type: "Government" },
+      { name: "MIMS College of Nursing, Puthukode", type: "Private" },
+      { name: "Al-Shifa College of Nursing, Perinthalmanna", type: "Private" },
+      { name: "Al Mas College of Nursing, Perinthalmanna", type: "Private" },
+    ],
+    pharmacy: [
+
+    ],
+  },
+  kozhikode: {
+    nursing: [
+      { name: "Government College of Nursing, Kozhikode", type: "Government" },
+      { name: "Nirmala College of Nursing, Calicut", type: "Private" },
+      { name: "Baby Memorial College of Nursing", type: "Private" },
+      { name: "Sree Anjaneya College of Nursing", type: "Private" },
+    ],
+    pharmacy: [
+      { name: "College of Pharmaceutical Sciences, Government Medical College Kozhikode", type: "Government" },
+      { name: "KMCT National College of Pharmacy, Mukkam", type: "Private" },
+    ],
+  },
+  wayanad: {
+    nursing: [
+      { name: "Government College of Nursing, Wayanad", type: "Government" },
+      { name: "Dr. Moopen's Nursing College, Meppadi", type: "Private" },
+      { name: "Assumption College of Nursing", type: "Private" },
+    ],
+    pharmacy: [
+
+    ],
+  },
+  kannur: {
+    nursing: [
+      { name: "Koyili College of Nursing", type: "Private" },
+      { name: "Canossa College of Nursing, Cherukunnu", type: "Private" },
+      { name: "AKG Memorial Co-operative College of Nursing", type: "Private" },
+      { name: "Crescent College of Nursing", type: "Private" },
+    ],
+    pharmacy: [
+      { name: "Academy of Pharmaceutical Sciences, Pariyaram", type: "Private" },
+      { name: "MGM College of Pharmacy, Pilathara", type: "Private" },
+    ],
+  },
+  kasaragod: {
+    nursing: [
+      { name: "Government College of Nursing, Kasaragod", type: "Government" },
+      { name: "SI-MET College of Nursing", type: "Private" },
+      { name: "College of Nursing, Kanhangad", type: "Government" },
+    ],
+    pharmacy: [
+      { name: "Malik Deenar College of Pharmacy, Seethangoli", type: "Private" },
+    ],
+  },
+};
+
 export const districtsData: DistrictData[] = baseDistricts.map((d) => {
   const u = collegeUpdates[d.slug];
   if (!u) return d;
-  const others = d.categories.filter((c) => c.name !== "Engineering" && c.name !== "Arts & Science");
+  const h = healthColleges[d.slug];
+  const others = d.categories.filter(
+    (c) => !["Engineering", "Arts & Science", "Nursing", "Pharmacy"].includes(c.name),
+  );
+  const health = [
+    ...(h && h.nursing.length ? [{ name: "Nursing", colleges: h.nursing }] : []),
+    ...(h && h.pharmacy.length ? [{ name: "Pharmacy", colleges: h.pharmacy }] : []),
+  ];
   return {
     ...d,
     categories: [
       { name: "Engineering", colleges: u.engineering },
       { name: "Arts & Science", colleges: u.arts },
+      ...health,
       ...others,
     ],
   };
