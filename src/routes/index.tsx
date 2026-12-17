@@ -8,6 +8,7 @@ import { PartnerInstitutions } from "@/components/site/PartnerInstitutions";
 import { DistrictMap } from "@/components/site/DistrictMap";
 import { Proof } from "@/components/site/Proof";
 import { FinalCta } from "@/components/site/FinalCta";
+import { CareerTestBanner } from "@/components/site/CareerTestBanner";
 import { Footer } from "@/components/site/Footer";
 
 const title = "Study in Kerala 2027-28 | Admission Guidance for Kerala Colleges";
@@ -40,6 +41,7 @@ function Index() {
         <PartnerInstitutions />
         <DistrictMap />
         <Proof />
+        <CareerTestBanner />
         <FinalCta />
       </main>
       <Footer />
