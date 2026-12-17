@@ -135,14 +135,6 @@ export function FeaturedColleges() {
                 >
                   Enquire through Quilon
                 </a>
-                <a
-                  href={c.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border-b-2 border-kerala pb-0.5 text-sm font-bold text-brown transition-colors hover:text-kerala"
-                >
-                  Official website
-                </a>
               </div>
             </article>
           ))}
