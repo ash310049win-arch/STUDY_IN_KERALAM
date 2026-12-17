@@ -157,9 +157,9 @@ export function DistrictMap() {
   const current = districts[active]!;
   const detail = getDistrictBySlug(current.slug);
   const listed = (detail?.categories ?? []).filter(
-    (c) => ["Engineering", "Arts & Science", "Nursing", "Pharmacy"].includes(c.name),
+    (c) => ["Engineering", "Arts & Science", "Nursing", "Pharmacy", "Law"].includes(c.name),
   );
-  const tags = Array.from(new Set(["Engineering", "Arts & Science", "Nursing", "Pharmacy", ...current.courses])).slice(0, 6);
+  const tags = Array.from(new Set(["Engineering", "Arts & Science", "Nursing", "Pharmacy", "Law", ...current.courses])).slice(0, 7);
 
   return (
     <section
@@ -420,7 +420,7 @@ export function DistrictMap() {
                   className="mt-2 space-y-1.5 text-sm"
                   style={{ color: "oklch(0.965 0.012 85 / 0.85)" }}
                 >
-                  {cat.colleges.slice(0, cat.name === "Nursing" || cat.name === "Pharmacy" ? 4 : 5).map((col) => (
+                  {cat.colleges.slice(0, cat.name === "Engineering" || cat.name === "Arts & Science" ? 5 : 4).map((col) => (
                     <li key={col.name} className="flex gap-2">
                       <span
                         aria-hidden="true"
