@@ -5,6 +5,7 @@ import { Hero } from "@/components/site/Hero";
 import { WhyUs } from "@/components/site/WhyUs";
 import { Process } from "@/components/site/Process";
 import { PartnerInstitutions } from "@/components/site/PartnerInstitutions";
+import { FeaturedColleges } from "@/components/site/FeaturedColleges";
 import { DistrictMap } from "@/components/site/DistrictMap";
 import { Proof } from "@/components/site/Proof";
 import { FinalCta } from "@/components/site/FinalCta";
@@ -39,6 +40,7 @@ function Index() {
         <WhyUs />
         <Process />
         <PartnerInstitutions />
+        <FeaturedColleges />
         <DistrictMap />
         <Proof />
         <CareerTestBanner />
