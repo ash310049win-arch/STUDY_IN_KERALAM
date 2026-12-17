@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { headOffice, offices } from "@/data/offices";
+import { districtsData } from "@/data/districts";
 
 export function Footer() {
   return (
@@ -27,17 +28,27 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
-                ["#why", "Why Quilon"],
-                ["#process", "Our process"],
-                ["#districts", "Districts"],
-                ["#proof", "Results"],
-              ].map(([href, label]) => (
-                <li key={href}>
-                  <a href={href} className="transition-colors hover:text-gold">
+                ["why", "Why Quilon"],
+                ["process", "Our process"],
+                ["districts", "Districts"],
+                ["proof", "Results"],
+              ].map(([hash, label]) => (
+                <li key={hash}>
+                  <Link to="/" hash={hash} className="transition-colors hover:text-gold">
                     {label}
-                  </a>
+                  </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href="https://site.quilonconsultancy.in/riasec-2026-premium-career-test/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-gold"
+                >
+                  Career Test
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -71,6 +82,26 @@ export function Footer() {
               <li className="text-offwhite/50">Mon–Sat · 9:30am to 6:30pm</li>
             </ul>
           </div>
+        </div>
+
+        {/* Colleges by district: plain links on every page help visitors and search engines reach all 14 district pages */}
+        <div className="mt-10 border-t border-offwhite/15 pt-8">
+          <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-offwhite">
+            Colleges in Kerala by district
+          </h3>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {districtsData.map((d) => (
+              <li key={d.slug}>
+                <Link
+                  to="/districts/$slug"
+                  params={{ slug: d.slug }}
+                  className="transition-colors hover:text-gold"
+                >
+                  {d.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Offices */}
