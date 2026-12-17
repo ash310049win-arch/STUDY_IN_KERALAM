@@ -9,7 +9,7 @@ const config: AudienceConfig = {
     "Living in the UAE, Saudi Arabia, Qatar, Oman, Kuwait or Bahrain? We guide Gulf and NRI parents and students through Engineering, Medical, Nursing, Arts & Science, Management and other course admissions in Kerala, with counselling by phone and video so you do not have to travel first.",
   metaTitle: "Kerala College Admission for Gulf & NRI Students | Study in Keralam",
   description:
-    "Admission guidance for Gulf and NRI parents: Engineering, Nursing, Medical, Arts & Science and more in Kerala colleges. Remote counselling from UAE, Saudi, Qatar, Oman, Kuwait and Bahrain by Quilon Educational Consultancy.",
+    "Kerala college admission guidance for Gulf and NRI parents: Engineering, Nursing, Arts & Science and more, with remote counselling from Quilon.",
   points: [
     { t: "Counselling from abroad", d: "Phone, WhatsApp and video calls at times that suit the Gulf time zone." },
     { t: "Right college, right course", d: "Honest guidance on colleges across Kerala's 14 districts, matched to your child's marks and goals." },
