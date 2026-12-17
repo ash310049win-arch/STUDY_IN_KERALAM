@@ -1,21 +1,48 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { getDistrictBySlug } from "@/data/districts";
 
+const SITE = "https://www.studyinkeralam.in";
+
 export const Route = createFileRoute("/districts/$slug")({
+  // A wrong district address now returns a real 404 instead of an empty page.
+  loader: ({ params }) => {
+    if (!getDistrictBySlug(params.slug)) throw notFound();
+    return null;
+  },
   head: ({ params }) => {
     const district = getDistrictBySlug(params.slug);
-    const name = district?.name ?? "District";
-    const title = `${name} — Study in Keralam | Quilon Educational Consultancy`;
-    const description = `Explore ${district?.institutions ?? ""} institutions and ${district?.courseCount ?? ""} courses in ${name}, Kerala. Quilon Educational Consultancy guides your application from start to admission.`;
+    if (!district) {
+      return {
+        meta: [
+          { title: "Page not found | Study in Keralam" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
+    }
+    const name = district.name;
+    const title = `Colleges in ${name}, Kerala 2027-28 | Study in Keralam`;
+    const description = `Explore ${district.institutions}+ institutions and ${district.courseCount}+ courses in ${name}, Kerala. Free admission guidance for 2027-28 from Quilon Educational Consultancy.`;
+    const url = `${SITE}/districts/${district.slug}`;
+    const breadcrumb = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: `Colleges in ${name}`, item: url },
+      ],
+    };
     return {
       meta: [
         { title },
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
+        { property: "og:url", content: url },
       ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(breadcrumb) }],
     };
   },
   component: DistrictPage,
@@ -58,7 +85,7 @@ function DistrictPage() {
               District coverage
             </span>
             <h1 className="mt-5 text-[clamp(2.4rem,5vw,4rem)] text-brown">
-              {district.name}
+              Colleges in {district.name}, Kerala
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               {district.tagline}
