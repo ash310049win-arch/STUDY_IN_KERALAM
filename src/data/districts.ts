@@ -968,7 +968,6 @@ const healthColleges: Record<string, { nursing: College[]; pharmacy: College[] }
     ],
     pharmacy: [
       { name: "KTN College of Pharmacy, Ottapalam", type: "Private" },
-      { name: "Karuna Medical College, Chittur", type: "Private" },
     ],
   },
   malappuram: {
@@ -1067,13 +1066,284 @@ const lawColleges: Record<string, College[]> = {
   ],
 };
 
+// Other course categories per district (replaces the older Medicine / Medical, Management,
+// Agriculture, Commerce, B.Ed, Marine, Design, Fine Arts, Forestry and Veterinary lists).
+// Checked against official lists: NMC / KUHS medical colleges, KAU and KVASU colleges,
+// university department pages. Commerce is taught in the Arts & Science colleges above.
+const otherColleges: Record<string, Category[]> = {
+  thiruvananthapuram: [
+    {
+      name: "Medical",
+      colleges: [
+        { name: "Government Medical College Thiruvananthapuram", type: "Government", note: "Est. 1951" },
+        { name: "Dr. Somervell Memorial CSI Medical College, Karakonam", type: "Private" },
+        { name: "Sree Gokulam Medical College, Venjaramoodu", type: "Private" },
+        { name: "SUT Academy of Medical Sciences, Vattappara", type: "Private" },
+      ],
+    },
+    {
+      name: "Management",
+      colleges: [
+        { name: "Institute of Management in Kerala (IMK), University of Kerala", type: "Government" },
+        { name: "CET School of Management, College of Engineering Trivandrum", type: "Government" },
+        { name: "Kerala Institute of Tourism and Travel Studies (KITTS)", type: "Government" },
+      ],
+    },
+    {
+      name: "Agriculture",
+      colleges: [{ name: "College of Agriculture, Vellayani", type: "Government", note: "Kerala Agricultural University" }],
+    },
+    {
+      name: "Veterinary & Dairy",
+      colleges: [{ name: "College of Dairy Science & Technology, Thiruvananthapuram", type: "Government", note: "KVASU" }],
+    },
+    {
+      name: "Fine Arts",
+      colleges: [{ name: "College of Fine Arts, Thiruvananthapuram", type: "Government" }],
+    },
+  ],
+  kollam: [
+    {
+      name: "Medical",
+      colleges: [
+        { name: "Government Medical College Kollam, Parippally", type: "Government" },
+        { name: "Azeezia Institute of Medical Sciences, Meeyannoor", type: "Private" },
+        { name: "Travancore Medical College, Mylapore", type: "Private" },
+      ],
+    },
+    {
+      name: "Management",
+      colleges: [{ name: "TKM Institute of Management, Karuvelil", type: "Private" }],
+    },
+  ],
+  pathanamthitta: [
+    {
+      name: "Medical",
+      colleges: [
+        { name: "Government Medical College Konni", type: "Government" },
+        { name: "Pushpagiri Institute of Medical Sciences, Thiruvalla", type: "Private" },
+        { name: "Believers Church Medical College, Thiruvalla", type: "Private" },
+        { name: "Mount Zion Medical College, Adoor", type: "Private" },
+      ],
+    },
+    {
+      name: "B.Ed",
+      colleges: [
+        { name: "NSS Training College, Pandalam", type: "Aided" },
+        { name: "Titus II Teachers College, Thiruvalla", type: "Aided" },
+      ],
+    },
+  ],
+  alappuzha: [
+    {
+      name: "Medical",
+      colleges: [{ name: "Government T.D. Medical College, Alappuzha", type: "Government", note: "Est. 1963" }],
+    },
+  ],
+  kottayam: [
+    {
+      name: "Medical",
+      colleges: [{ name: "Government Medical College Kottayam", type: "Government", note: "Est. 1962" }],
+    },
+    {
+      name: "Management",
+      colleges: [
+        { name: "School of Management and Business Studies, Mahatma Gandhi University", type: "Government" },
+        { name: "Amal Jyothi College of Engineering (MBA), Kanjirappally", type: "Private" },
+      ],
+    },
+  ],
+  idukki: [
+    {
+      name: "Medical",
+      colleges: [
+        { name: "Government Medical College Idukki, Painavu", type: "Government" },
+        { name: "Al-Azhar Medical College, Thodupuzha", type: "Private" },
+      ],
+    },
+    {
+      name: "Management",
+      colleges: [{ name: "Marian International Institute of Management, Kuttikkanam", type: "Private" }],
+    },
+    {
+      name: "Veterinary & Dairy",
+      colleges: [{ name: "College of Dairy Science & Technology, Kolahalamedu", type: "Government", note: "KVASU" }],
+    },
+  ],
+  ernakulam: [
+    {
+      name: "Medical",
+      colleges: [
+        { name: "Government Medical College Ernakulam, Kalamassery", type: "Government" },
+        { name: "Amrita Institute of Medical Sciences, Kochi", type: "Private", note: "Deemed university" },
+        { name: "MOSC Medical College, Kolenchery", type: "Private" },
+        { name: "Sree Narayana Institute of Medical Sciences, Chalakka", type: "Private" },
+      ],
+    },
+    {
+      name: "Management",
+      colleges: [
+        { name: "Rajagiri Business School, Kakkanad", type: "Private" },
+        { name: "SCMS Cochin School of Business, Kalamassery", type: "Private" },
+        { name: "School of Management Studies, CUSAT", type: "Government" },
+        { name: "Albertian Institute of Management, Kochi", type: "Private" },
+      ],
+    },
+    {
+      name: "Fisheries & Marine",
+      colleges: [
+        { name: "Kerala University of Fisheries and Ocean Studies (KUFOS), Panangad", type: "Government" },
+        { name: "School of Marine Sciences, CUSAT", type: "Government" },
+      ],
+    },
+    {
+      name: "Fine Arts",
+      colleges: [{ name: "RLV College of Music and Fine Arts, Tripunithura", type: "Government" }],
+    },
+  ],
+  thrissur: [
+    {
+      name: "Medical",
+      colleges: [
+        { name: "Government Medical College Thrissur", type: "Government" },
+        { name: "Amala Institute of Medical Sciences", type: "Private" },
+        { name: "Jubilee Mission Medical College", type: "Private" },
+      ],
+    },
+    {
+      name: "Management",
+      colleges: [
+        { name: "College of Co-operation, Banking & Management, Vellanikkara", type: "Government", note: "Kerala Agricultural University" },
+        { name: "Naipunnya Business School", type: "Private" },
+      ],
+    },
+    {
+      name: "Agriculture",
+      colleges: [
+        { name: "College of Agriculture, Vellanikkara", type: "Government", note: "Kerala Agricultural University" },
+        { name: "College of Forestry, Vellanikkara", type: "Government" },
+        { name: "College of Climate Change and Environmental Science, Vellanikkara", type: "Government" },
+      ],
+    },
+    {
+      name: "Veterinary & Dairy",
+      colleges: [
+        { name: "College of Veterinary and Animal Sciences, Mannuthy", type: "Government", note: "KVASU" },
+        { name: "Dr. Verghese Kurien Institute of Dairy & Food Technology, Mannuthy", type: "Government" },
+      ],
+    },
+    {
+      name: "Fine Arts",
+      colleges: [
+        { name: "Government College of Fine Arts, Thrissur", type: "Government" },
+        { name: "Kerala Kalamandalam, Cheruthuruthy", type: "Autonomous", note: "Deemed university" },
+      ],
+    },
+  ],
+  palakkad: [
+    {
+      name: "Medical",
+      colleges: [
+        { name: "Government Medical College Palakkad", type: "Government" },
+        { name: "Karuna Medical College, Chittur", type: "Private" },
+        { name: "P.K. Das Institute of Medical Sciences, Vaniyamkulam", type: "Private" },
+        { name: "Kerala Medical College, Mangode", type: "Private" },
+      ],
+    },
+    {
+      name: "Veterinary & Dairy",
+      colleges: [{ name: "College of Avian Sciences & Management, Thiruvazhamkunnu", type: "Government", note: "KVASU" }],
+    },
+  ],
+  malappuram: [
+    {
+      name: "Medical",
+      colleges: [
+        { name: "Government Medical College Manjeri", type: "Government" },
+        { name: "MES Medical College, Perinthalmanna", type: "Private" },
+      ],
+    },
+    {
+      name: "Management",
+      colleges: [{ name: "School of Management Studies, University of Calicut", type: "Government" }],
+    },
+    {
+      name: "Agriculture",
+      colleges: [{ name: "Kelappaji College of Agricultural Engineering & Food Technology, Tavanur", type: "Government", note: "Kerala Agricultural University" }],
+    },
+  ],
+  kozhikode: [
+    {
+      name: "Medical",
+      colleges: [
+        { name: "Government Medical College Kozhikode", type: "Government", note: "Est. 1957" },
+        { name: "KMCT Medical College, Mukkam", type: "Private" },
+        { name: "Malabar Medical College, Ulliyeri", type: "Private" },
+      ],
+    },
+    {
+      name: "Management",
+      colleges: [
+        { name: "IIM Kozhikode, Kunnamangalam", type: "Autonomous", note: "Institute of National Importance" },
+        { name: "School of Management Studies, NIT Calicut", type: "Government" },
+        { name: "Farook Institute of Management Studies, Feroke", type: "Private" },
+      ],
+    },
+  ],
+  wayanad: [
+    {
+      name: "Medical",
+      colleges: [
+        { name: "Government Medical College Wayanad, Mananthavady", type: "Government", note: "First MBBS batch 2025" },
+        { name: "DM Wayanad Institute of Medical Sciences, Meppadi", type: "Private" },
+      ],
+    },
+    {
+      name: "Agriculture",
+      colleges: [{ name: "College of Agriculture, Ambalavayal", type: "Government", note: "Kerala Agricultural University" }],
+    },
+    {
+      name: "Veterinary & Dairy",
+      colleges: [
+        { name: "College of Veterinary and Animal Sciences, Pookode", type: "Government", note: "KVASU" },
+        { name: "College of Dairy Science & Technology, Pookode", type: "Government" },
+      ],
+    },
+  ],
+  kannur: [
+    {
+      name: "Medical",
+      colleges: [
+        { name: "Government Medical College Kannur, Pariyaram", type: "Government" },
+        { name: "Kannur Medical College, Anjarakandy", type: "Private" },
+      ],
+    },
+    {
+      name: "Management",
+      colleges: [{ name: "Department of Management Studies, Kannur University", type: "Government" }],
+    },
+  ],
+  kasaragod: [
+    {
+      name: "Medical",
+      colleges: [{ name: "Government Medical College Kasaragod", type: "Government", note: "First MBBS batch 2025" }],
+    },
+    {
+      name: "Management",
+      colleges: [{ name: "Department of Management Studies, Central University of Kerala, Periye", type: "Government" }],
+    },
+    {
+      name: "Agriculture",
+      colleges: [{ name: "College of Agriculture, Padannakkad", type: "Government", note: "Kerala Agricultural University" }],
+    },
+  ],
+};
+
 export const districtsData: DistrictData[] = baseDistricts.map((d) => {
   const u = collegeUpdates[d.slug];
   if (!u) return d;
   const h = healthColleges[d.slug];
-  const others = d.categories.filter(
-    (c) => !["Engineering", "Arts & Science", "Nursing", "Pharmacy", "Law"].includes(c.name),
-  );
+  const others = otherColleges[d.slug] ?? [];
   const health = [
     ...(h && h.nursing.length ? [{ name: "Nursing", colleges: h.nursing }] : []),
     ...(h && h.pharmacy.length ? [{ name: "Pharmacy", colleges: h.pharmacy }] : []),
@@ -1084,8 +1354,9 @@ export const districtsData: DistrictData[] = baseDistricts.map((d) => {
     categories: [
       { name: "Engineering", colleges: u.engineering },
       { name: "Arts & Science", colleges: u.arts },
+      ...others.filter((c) => c.name === "Medical"),
       ...health,
-      ...others,
+      ...others.filter((c) => c.name !== "Medical"),
     ],
   };
 });
