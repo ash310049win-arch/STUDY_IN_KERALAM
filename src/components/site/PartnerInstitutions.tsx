@@ -204,68 +204,74 @@ function FeaturePartner({ partner }: { partner: Partner }) {
   );
 }
 
-function PartnerRow({ partner, index }: { partner: Partner; index: number }) {
+function PartnerCard({ partner, index }: { partner: Partner; index: number }) {
   const [open, setOpen] = useState(false);
-  const id = `partner-${index}`;
+  const id = "partner-" + index;
+  const preview = partner.programs.slice(0, 4);
   return (
-    <li className="border-b border-hairline">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls={id}
-        className="group grid w-full grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-7 text-left sm:grid-cols-[3rem_1fr_auto_auto] sm:py-8"
-      >
-        <span className="tnum hidden text-sm text-muted-foreground sm:block">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        <span>
-          <span className="block font-display text-[clamp(1.4rem,2.6vw,2.1rem)] leading-tight text-brown transition-colors group-hover:text-ochre">
+    <li className="reveal flex flex-col rounded-[2rem] border border-hairline border-t-4 border-t-gold bg-offwhite p-7 shadow-sm sm:p-9">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="eyebrow text-ochre">Partner {String(index + 1).padStart(2, "0")}</p>
+          <h3 className="mt-3 font-display text-[clamp(1.35rem,2.2vw,1.8rem)] font-extrabold leading-tight text-brown">
             {partner.name}
-          </span>
-          <span className="mt-1 block text-sm">{partner.location}</span>
-        </span>
-        <span className="tnum hidden text-sm text-muted-foreground sm:block">
+          </h3>
+          <p className="mt-1.5 text-sm text-muted-foreground">{partner.location}</p>
+        </div>
+        <span className="shrink-0 rounded-full bg-gold/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brown">
           {partner.programs.length} programmes
         </span>
-        <span
-          aria-hidden="true"
-          className={`flex size-10 items-center justify-center rounded-full border border-hairline text-brown transition-[transform,background-color] duration-300 group-hover:bg-paper-deep ${
-            open ? "rotate-45" : ""
-          }`}
-        >
-          <svg
-            viewBox="0 0 16 16"
-            className="size-3.5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
+      </div>
+
+      {(partner.note || partner.stat) && (
+        <p className="mt-5 text-sm leading-relaxed text-brown">
+          {partner.stat && (
+            <strong className="font-semibold">
+              {partner.stat.value} {partner.stat.label}.{" "}
+            </strong>
+          )}
+          {partner.note}
+        </p>
+      )}
+
+      <ul className="mt-5 flex flex-wrap gap-2">
+        {preview.map((p) => (
+          <li
+            key={p}
+            className="rounded-full border border-hairline bg-ivory px-3 py-1.5 text-xs font-semibold text-brown"
           >
-            <path d="M8 2v12M2 8h12" />
-          </svg>
-        </span>
-      </button>
+            {p}
+          </li>
+        ))}
+      </ul>
+
       <div
         id={id}
-        className={`grid transition-[grid-template-rows] duration-500 ease-out ${
-          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-        }`}
+        className={"grid transition-[grid-template-rows] duration-500 ease-out " + (open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
       >
         <div className="overflow-hidden">
-          <div className="pb-10 sm:pl-[4.5rem]">
-            {(partner.note || partner.stat) && (
-              <p className="mb-6 max-w-2xl text-sm leading-relaxed text-brown">
-                {partner.stat && (
-                  <strong className="font-semibold">
-                    {partner.stat.value} {partner.stat.label}.{" "}
-                  </strong>
-                )}
-                {partner.note}
-              </p>
-            )}
+          <div className="pt-6">
             <ProgramList programs={partner.programs} />
           </div>
         </div>
+      </div>
+
+      <div className="mt-auto flex flex-wrap items-center gap-4 pt-7">
+        <Link
+          to="/book-consultation"
+          className="inline-flex items-center rounded-full bg-gold px-6 py-3 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5"
+        >
+          Enquire through Quilon
+        </Link>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls={id}
+          className="link-underline text-sm font-bold text-brown"
+        >
+          {open ? "Show fewer" : "View all programmes"}
+        </button>
       </div>
     </li>
   );
@@ -296,9 +302,9 @@ export function PartnerInstitutions() {
           <FeaturePartner partner={feature!} />
         </div>
 
-        <ul className="mt-6 border-t border-hairline">
+        <ul className="mt-6 grid gap-6 lg:grid-cols-2">
           {rest.map((p, i) => (
-            <PartnerRow key={p.name} partner={p} index={i} />
+            <PartnerCard key={p.name} partner={p} index={i} />
           ))}
         </ul>
 
