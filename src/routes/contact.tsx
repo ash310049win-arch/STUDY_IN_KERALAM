@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { sendContact } from "@/server-fns/mail";
+import { trackLead } from "@/lib/track";
 import { headOffice, offices } from "@/data/offices";
 
 export const Route = createFileRoute("/contact")({
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/contact")({
           "Get in touch with Quilon Educational Consultancy. Free consultation for Kerala college admissions — call, email, or visit our offices in Ampalakara, Kottarakara, Kollam, Anchal, Karunagappally, Adimali or Trivandrum.",
       },
     ],
+    links: [{ rel: "canonical", href: "https://www.studyinkeralam.in/contact" }],
   }),
   component: ContactPage,
 });
@@ -28,6 +30,7 @@ function ContactPage() {
     email: "",
     phone: "",
     message: "",
+    website: "",
   });
 
   const handleChange = (
@@ -48,6 +51,7 @@ function ContactPage() {
         throw new Error(error.message || "Something went wrong.");
       }
 
+      trackLead("contact");
       setSubmitted(true);
     } catch (err) {
       setError(
@@ -113,6 +117,23 @@ function ContactPage() {
                   onSubmit={handleSubmit}
                   className="rounded-2xl border border-hairline bg-offwhite p-8 sm:p-10"
                 >
+                  {/* Spam trap: hidden from real visitors */}
+                  <div
+                    aria-hidden="true"
+                    style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}
+                  >
+                    <label>
+                      Website
+                      <input
+                        name="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={formData.website}
+                        onChange={handleChange}
+                      />
+                    </label>
+                  </div>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label
