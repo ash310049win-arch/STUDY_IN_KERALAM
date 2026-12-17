@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { sendConsultation } from "@/server-fns/mail";
+import { trackLead } from "@/lib/track";
 import bgImg from "@/assets/hero-consultation.jpg";
 
 const districts = [
@@ -65,6 +66,7 @@ export const Route = createFileRoute("/book-consultation")({
           "Book a free consultation with Quilon Educational Consultancy. Get personalised guidance on Kerala college admissions, entrance exams, and course selection.",
       },
     ],
+    links: [{ rel: "canonical", href: "https://www.studyinkeralam.in/book-consultation" }],
   }),
   component: BookConsultationPage,
 });
@@ -90,6 +92,7 @@ function BookConsultationPage() {
     institutionType: "",
     entranceCoaching: false,
     hostelGuidance: false,
+    website: "",
   });
 
   const toggleDistrict = (d: string) => {
@@ -128,6 +131,7 @@ function BookConsultationPage() {
         throw new Error(error.message || "Something went wrong.");
       }
 
+      trackLead("book-consultation");
       setSubmitted(true);
     } catch (err) {
       setError(
@@ -215,6 +219,24 @@ function BookConsultationPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
+                {/* Spam trap: hidden from real visitors */}
+                <div
+                  aria-hidden="true"
+                  style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}
+                >
+                  <label>
+                    Website
+                    <input
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={handleChange}
+                    />
+                  </label>
+                </div>
+
                 {/* Row: Name + Phone */}
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field label="Name" required>
