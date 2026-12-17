@@ -4,6 +4,8 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { sendConsultation } from "@/server-fns/mail";
 import { trackLead } from "@/lib/track";
+import { BackButton } from "@/components/site/BackButton";
+import { CareerTestCard } from "@/components/site/CareerTestBanner";
 import bgImg from "@/assets/hero-consultation.jpg";
 
 const districts = [
@@ -166,6 +168,10 @@ function BookConsultationPage() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-8">
+          <div className="mb-6">
+            <BackButton />
+          </div>
+
           {/* Header */}
           <div className="mb-10 text-center">
             <span className="eyebrow inline-flex items-center gap-3 text-gold">
@@ -425,6 +431,10 @@ function BookConsultationPage() {
                 </div>
               </form>
             )}
+          </div>
+
+          <div className="mt-6">
+            <CareerTestCard />
           </div>
         </div>
       </main>
