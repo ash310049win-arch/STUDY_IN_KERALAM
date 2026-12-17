@@ -466,7 +466,7 @@ const baseDistricts: DistrictData[] = [
     name: "Kozhikode",
     slug: "kozhikode",
     tagline:
-      "Home to IIM Kozhikode and a strong medical-management cluster. We schedule interviews and certificate checks in one trip to save families repeated travel.",
+      "A strong medical and management cluster. We schedule interviews and certificate checks in one trip to save families repeated travel.",
     institutions: 33,
     courseCount: 82,
     categories: [
