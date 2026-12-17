@@ -32,3 +32,25 @@ export function CareerTestBanner() {
     </section>
   );
 }
+
+export function CareerTestCard() {
+  return (
+    <div className="flex flex-col items-start gap-5 rounded-2xl border border-gold/40 bg-brown px-6 py-6 shadow-lg sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <div className="max-w-md">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">RIASEC Career Test</p>
+        <p className="mt-1 font-display text-lg font-extrabold text-ivory">Not sure which course suits you?</p>
+        <p className="mt-1 text-sm leading-relaxed text-offwhite/75">
+          Take our RIASEC 2026 career interest test and match your strengths to the right course before you choose a college.
+        </p>
+      </div>
+      <a
+        href={TEST_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex shrink-0 items-center rounded-full bg-gold px-6 py-3 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5"
+      >
+        Take the Career Test
+      </a>
+    </div>
+  );
+}
