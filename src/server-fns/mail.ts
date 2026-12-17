@@ -103,6 +103,7 @@ function layout(opts: { preheader: string; eyebrow: string; heading: string; bod
     <div style="margin-top:6px;"><a href="${SITE}" style="color:${BRAND.gold};text-decoration:none;">www.studyinkeralam.in</a></div>
   </td></tr>
 </table>
+<div style="margin-top:14px;font-size:11px;color:#9a8b7e;text-align:center;">Sent ${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })} IST</div>
 </td></tr></table>
 </body></html>`;
 }
