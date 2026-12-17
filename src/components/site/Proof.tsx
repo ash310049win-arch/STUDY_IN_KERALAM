@@ -4,19 +4,19 @@ import proofGroup from "@/assets/proof-group.jpg";
 const reviews = [
   { quote: "KEAM rank in hand, no clue what next. They filed the option list and I got TKM.", name: "Adithyan R.", college: "TKM College of Engineering", district: "Kollam" },
   { quote: "My community certificate was wrong format. Found it a week before deadline, fixed it.", name: "Fathima S.", college: "Amrita School of Nursing", district: "Kollam" },
-  { quote: "NEET counselling felt impossible alone. They walked me through every round.", name: "Arjun M.", college: "Govt Medical College Thrissur", district: "Thrissur" },
+  { quote: "NEET counselling felt impossible alone. They walked me through every round.", name: "Arjun M.", college: "Jubilee Mission Medical College", district: "Thrissur" },
   { quote: "Didn't know MG University had equivalency issues. They handled it before I even worried.", name: "Devika P.", college: "CMS College Kottayam", district: "Kottayam" },
-  { quote: "I'm from Wayanad, no family connections in colleges. They coordinated everything remotely.", name: "Akhil T.", college: "Govt Arts College Mananthavady", district: "Wayanad" },
+  { quote: "I'm from Wayanad, no family connections in colleges. They coordinated everything remotely.", name: "Akhil T.", college: "DM Wayanad Institute of Medical Sciences", district: "Wayanad" },
   { quote: "One missed document costs a year — they made sure mine were all in order.", name: "Nimisha V.", college: "SN College Kollam", district: "Kollam" },
   { quote: "Wanted design, parents wanted engineering. They showed us both options clearly.", name: "Rahul K.", college: "LIMS College of Design", district: "Ernakulam" },
   { quote: "Got into CUSAT through their backup plan when my first choice didn't work out.", name: "Meera J.", college: "CUSAT", district: "Ernakulam" },
-  { quote: "Hostel confirmation was my biggest worry. They sorted it before admission day.", name: "Sneha L.", college: "Govt Engineering College Palakkad", district: "Palakkad" },
+  { quote: "Hostel confirmation was my biggest worry. They sorted it before admission day.", name: "Sneha L.", college: "Ahalia School of Engineering and Technology", district: "Palakkad" },
   { quote: "Kannur University portal kept crashing. They filed on opening minute.", name: "Yasin C.", college: "St. Aloysius College", district: "Kannur" },
   { quote: "Pathanamthitta colleges are limited. They found me a spot in the aided quota.", name: "Gopika R.", college: "N.S.S. College Pandalam", district: "Pathanamthitta" },
-  { quote: "Refund rules confused us. They explained what we'd get back before we paid.", name: "Aishwarya N.", college: "Govt Law College Trivandrum", district: "Thiruvananthapuram" },
+  { quote: "Refund rules confused us. They explained what we'd get back before we paid.", name: "Aishwarya N.", college: "Mar Gregorios College of Law", district: "Thiruvananthapuram" },
   { quote: "Idukki to Ernakulam felt like another country. They confirmed transport and hostel.", name: "Midhun P.", college: "Rajagiri College of Engineering", district: "Idukki" },
   { quote: "Reservation category docs needed — they guided my parents through everything.", name: "Sana M.", college: "Farook College Kozhikode", district: "Kozhikode" },
-  { quote: "IIT was a dream. They filed parallel applications so no year was lost.", name: "Vishnu S.", college: "IIT Palakkad", district: "Palakkad" },
+  { quote: "A top college was my dream. They filed parallel applications so no year was lost.", name: "Vishnu S.", college: "Sreepathy Institute of Management and Technology", district: "Palakkad" },
 ];
 
 /** Auto-scrolling horizontal carousel of short student reviews. */
