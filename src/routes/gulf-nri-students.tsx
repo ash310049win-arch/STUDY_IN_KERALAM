@@ -7,7 +7,7 @@ const config: AudienceConfig = {
   h1: "Kerala college admission guidance for Gulf and NRI parents",
   lead:
     "Living in the UAE, Saudi Arabia, Qatar, Oman, Kuwait or Bahrain? We guide Gulf and NRI parents and students through Engineering, Medical, Nursing, Arts & Science, Management and other course admissions in Kerala, with counselling by phone and video so you do not have to travel first.",
-  metaTitle: "Kerala College Admission for Gulf & NRI Students | Study in Keralam",
+  metaTitle: "Kerala College Admission for Gulf & NRI | Study in Keralam",
   description:
     "Kerala college admission guidance for Gulf and NRI parents: Engineering, Nursing, Arts & Science and more, with remote counselling from Quilon.",
   points: [
