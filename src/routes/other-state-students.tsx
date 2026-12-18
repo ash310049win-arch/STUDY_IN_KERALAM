@@ -7,7 +7,7 @@ const config: AudienceConfig = {
   h1: "Study in Kerala: admission guidance for students from other states",
   lead:
     "From Tamil Nadu, Karnataka, Maharashtra, Delhi or anywhere in India? We help students from other states find the right college in Kerala across Engineering, Nursing, Medical and Allied Health, Arts & Science, Management and more, and guide you through every admission step.",
-  metaTitle: "Study in Kerala for Students from Other States | Study in Keralam",
+  metaTitle: "Study in Kerala for Other-State Students | Study in Keralam",
   description:
     "Study in Kerala from another state: Engineering, Nursing, Arts & Science and more. Free admission counselling by Quilon Educational Consultancy.",
   points: [
