@@ -24,7 +24,7 @@ export const Route = createFileRoute("/districts/$slug")({
       };
     }
     const name = district.name;
-    const title = `Colleges in ${name}, Kerala 2027-28 | Study in Keralam`;
+    const title = `Colleges in ${name}, Kerala | Study in Keralam`;
     const description = `Explore ${district.institutions}+ institutions and ${district.courseCount}+ courses in ${name}, Kerala. Free admission guidance for 2027-28 from Quilon Educational Consultancy.`;
     const url = `${SITE}/districts/${district.slug}`;
     const breadcrumb = {
