@@ -11,12 +11,11 @@ import { headOffice, offices } from "@/data/offices";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Us | Study in Keralam — Quilon Educational Consultancy" },
-      {
-        name: "description",
-        content:
-          "Get in touch with Quilon Educational Consultancy. Free consultation for Kerala college admissions — call, email, or visit our offices in Ampalakara, Kottarakara, Kollam, Anchal, Karunagappally, Adimali or Trivandrum.",
-      },
+      { title: "Contact Us | Study in Keralam – Quilon Consultancy" },
+      { name: "description", content: "Contact Quilon Educational Consultancy for free Kerala college admission guidance. Call, email or visit our offices across Kerala." },
+      { property: "og:title", content: "Contact Us | Study in Keralam – Quilon Consultancy" },
+      { property: "og:description", content: "Contact Quilon Educational Consultancy for free Kerala college admission guidance. Call, email or visit our offices across Kerala." },
+      { property: "og:url", content: "https://www.studyinkeralam.in/contact" },
     ],
     links: [{ rel: "canonical", href: "https://www.studyinkeralam.in/contact" }],
   }),
