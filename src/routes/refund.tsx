@@ -5,7 +5,7 @@ import { headOffice } from "@/data/offices";
 
 const SITE = "https://www.studyinkeralam.in";
 const PATH = "/refund";
-const META_TITLE = "Refund Policy | Study in Keralam — Quilon Educational Consultancy";
+const META_TITLE = "Refund Policy | Study in Keralam";
 const DESCRIPTION = "Refund policy for service fees paid to Quilon Educational Consultancy for admission guidance. The first consultation is free.";
 
 type Section = { h: string; p?: string[]; ul?: string[] };
