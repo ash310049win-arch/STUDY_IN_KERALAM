@@ -5,7 +5,7 @@ import { headOffice } from "@/data/offices";
 
 const SITE = "https://www.studyinkeralam.in";
 const PATH = "/privacy";
-const META_TITLE = "Privacy Policy | Study in Keralam — Quilon Educational Consultancy";
+const META_TITLE = "Privacy Policy | Study in Keralam";
 const DESCRIPTION = "How Study in Keralam (Quilon Educational Consultancy) collects, uses and protects the information that students and parents share with us.";
 
 type Section = { h: string; p?: string[]; ul?: string[] };
