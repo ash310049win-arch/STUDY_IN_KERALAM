@@ -59,14 +59,11 @@ const institutionTypes = [
 export const Route = createFileRoute("/book-consultation")({
   head: () => ({
     meta: [
-      {
-        title: "Book a Consultation | Study in Keralam — Quilon Educational Consultancy",
-      },
-      {
-        name: "description",
-        content:
-          "Book a free consultation with Quilon Educational Consultancy. Get personalised guidance on Kerala college admissions, entrance exams, and course selection.",
-      },
+      { title: "Book a Free Consultation | Study in Keralam" },
+      { name: "description", content: "Book a free consultation with Quilon Educational Consultancy. Get personalised guidance on Kerala college admissions, entrance exams, and course selection." },
+      { property: "og:title", content: "Book a Free Consultation | Study in Keralam" },
+      { property: "og:description", content: "Book a free consultation with Quilon Educational Consultancy. Get personalised guidance on Kerala college admissions, entrance exams, and course selection." },
+      { property: "og:url", content: "https://www.studyinkeralam.in/book-consultation" },
     ],
     links: [{ rel: "canonical", href: "https://www.studyinkeralam.in/book-consultation" }],
   }),
