@@ -12,7 +12,7 @@ import { FinalCta } from "@/components/site/FinalCta";
 import { CareerTestBanner } from "@/components/site/CareerTestBanner";
 import { Footer } from "@/components/site/Footer";
 
-const title = "Study in Kerala 2027-28 | Admission Guidance for Kerala Colleges";
+const title = "Study in Kerala 2027-28 | Kerala College Admission Guidance";
 const description =
   "Free counselling for Kerala college admissions 2027-28: entrance exams, seat matching, documents. For students in Kerala, across India and abroad.";
 const url = "https://www.studyinkeralam.in/";
