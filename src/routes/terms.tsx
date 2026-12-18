@@ -5,7 +5,7 @@ import { headOffice } from "@/data/offices";
 
 const SITE = "https://www.studyinkeralam.in";
 const PATH = "/terms";
-const META_TITLE = "Terms and Conditions | Study in Keralam — Quilon Educational Consultancy";
+const META_TITLE = "Terms and Conditions | Study in Keralam";
 const DESCRIPTION = "Terms and conditions for using the Study in Keralam website and the admission guidance services of Quilon Educational Consultancy.";
 
 type Section = { h: string; p?: string[]; ul?: string[] };
