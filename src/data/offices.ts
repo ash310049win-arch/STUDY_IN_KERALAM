@@ -37,7 +37,7 @@ export const offices: Office[] = [
   {
     name: "Adimali",
     address:
-      "Service Station Road, Old Putheyath Building, Near Krishna Jewellery, Adimali, Adimali - 685561",
+      "Service Station Road, Old Putheyath Building, Near Krishna Jewellery, Adimali, Kerala - 685561",
     short: "Service Station Road, Old Putheyath Building, Adimali - 685561",
   },
   {
