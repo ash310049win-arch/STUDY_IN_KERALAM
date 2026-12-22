@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import consult from "@/assets/hero-consultation.jpg";
+import consult from "@/assets/final-cta.jpg";
 import match from "@/assets/step-match.jpg";
 import application from "@/assets/step-application.jpg";
 import admitted from "@/assets/step-admitted.jpg";
@@ -23,11 +23,11 @@ export function Process() {
           <article className="relative isolate overflow-hidden rounded-sm lg:col-span-2">
             <img
               src={consult}
-              alt="An advisor discussing course goals with a student"
+              alt="A student noting down her course goals while talking to an advisor on the phone"
               width={1920}
-              height={1280}
+              height={1008}
               loading="lazy"
-              className="h-[340px] w-full object-cover object-center sm:h-[440px]"
+              className="h-[500px] w-full object-cover object-[18%_center] sm:h-[440px] sm:object-[center_12%]"
             />
             <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-6 p-6 sm:p-10">
               <div className="text-blur-strip max-w-xl rounded-sm px-6 py-5">
