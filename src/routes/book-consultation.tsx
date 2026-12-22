@@ -6,7 +6,7 @@ import { sendConsultation } from "@/server-fns/mail";
 import { trackLead } from "@/lib/track";
 import { BackButton } from "@/components/site/BackButton";
 import { CareerTestCard } from "@/components/site/CareerTestBanner";
-import bgImg from "@/assets/hero-consultation.jpg";
+import bgImg from "@/assets/districts-landscape.jpg";
 
 const districts = [
   "Thiruvananthapuram",
@@ -148,18 +148,18 @@ function BookConsultationPage() {
       <Nav />
       <main className="relative min-h-screen pt-24 pb-20 sm:pt-32 sm:pb-28">
         {/* Background */}
-        <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden bg-brown">
           <img
             src={bgImg}
             alt=""
             aria-hidden="true"
-            className="h-full w-full object-cover object-center"
+            className="absolute inset-x-0 top-0 h-[900px] w-full object-cover object-center"
           />
           <div
-            className="absolute inset-0"
+            className="absolute inset-x-0 top-0 h-[900px]"
             style={{
               background:
-                "linear-gradient(to top, oklch(0.32 0.045 55 / 0.85) 0%, oklch(0.32 0.045 55 / 0.4) 50%, oklch(0.32 0.045 55 / 0.1) 100%)",
+                "linear-gradient(to top, var(--brown) 0%, oklch(0.32 0.045 55 / 0.5) 45%, oklch(0.32 0.045 55 / 0.7) 62%, oklch(0.32 0.045 55 / 0.76) 100%)",
             }}
           />
         </div>
@@ -181,7 +181,7 @@ function BookConsultationPage() {
             </h1>
             <p
               className="mt-4 text-sm leading-relaxed sm:text-base"
-              style={{ color: "oklch(0.965 0.012 85 / 0.75)" }}
+              style={{ color: "oklch(0.965 0.012 85 / 0.95)" }}
             >
               Tell us about yourself — we'll match you to the right colleges and
               handle the application from there.
