@@ -251,7 +251,7 @@ function PartnerCard({ partner, index }: { partner: Partner; index: number }) {
       >
         <div className="overflow-hidden">
           <div className="pt-6">
-            <ProgramList programs={partner.programs} />
+            <ProgramList programs={partner.programs.slice(4)} />
           </div>
         </div>
       </div>
