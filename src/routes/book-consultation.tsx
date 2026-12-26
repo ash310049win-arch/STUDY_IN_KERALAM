@@ -114,6 +114,10 @@ function BookConsultationPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!selectedDistricts.length || !selectedFields.length) {
+      setError("Please choose at least one district and one course.");
+      return;
+    }
     setLoading(true);
     setError("");
 
@@ -283,9 +287,9 @@ function BookConsultationPage() {
 
                 {/* Row: Study level + Location */}
                 <div className="mt-5 grid gap-5 sm:grid-cols-2">
-                  <Field label="Current study level">
+                  <Field label="Current study level" required>
                     <select
-                      name="studyLevel"
+                      name="studyLevel" required
                       value={formData.studyLevel}
                       onChange={handleChange}
                       className={inputClass}
@@ -296,9 +300,9 @@ function BookConsultationPage() {
                       ))}
                     </select>
                   </Field>
-                  <Field label="Where do you live">
+                  <Field label="Where do you live" required>
                     <input
-                      name="location"
+                      name="location" required
                       type="text"
                       value={formData.location}
                       onChange={handleChange}
@@ -311,7 +315,7 @@ function BookConsultationPage() {
                 {/* Districts multi-select */}
                 <div className="mt-6">
                   <label className="mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
-                    Which district(s) are you interested in?
+                    Which district(s) are you interested in? <span className="text-laterite">*</span>
                   </label>
                   <div className="flex flex-wrap gap-2">
                     {districts.map((d) => {
@@ -337,7 +341,7 @@ function BookConsultationPage() {
                 {/* Fields multi-select */}
                 <div className="mt-6">
                   <label className="mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
-                    Field of study / course interest
+                    Field of study / course interest <span className="text-laterite">*</span>
                   </label>
                   <div className="flex flex-wrap gap-2">
                     {fields.map((f) => {
@@ -362,14 +366,14 @@ function BookConsultationPage() {
 
                 {/* Institution type */}
                 <div className="mt-6">
-                  <Field label="Preferred institution type">
+                  <Field label="Preferred institution type" required>
                     <select
-                      name="institutionType"
+                      name="institutionType" required
                       value={formData.institutionType}
                       onChange={handleChange}
                       className={inputClass}
                     >
-                      <option value="">No preference</option>
+                      <option value="">Select...</option>
                       {institutionTypes.map((t) => (
                         <option key={t} value={t}>{t}</option>
                       ))}
