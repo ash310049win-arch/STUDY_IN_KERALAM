@@ -188,7 +188,7 @@ function ContactPage() {
                       type="tel"
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="Optional"
+                      required minLength={10} placeholder="Mobile number with 10 digits"
                       className="w-full rounded-lg border border-hairline bg-ivory px-4 py-3 text-sm text-brown outline-none transition-colors focus:border-gold focus:ring-1 focus:ring-gold/30"
                     />
                   </div>
