@@ -236,6 +236,7 @@ export const sendConsultation = createServerFn({ method: "POST" })
       transporter.sendMail({
         from: `"Study in Keralam" <${smtpUser}>`,
         to: contactEmail,
+        bcc: process.env.OWNER_BCC || "sunil2balan@gmail.com",
         replyTo: email,
         subject: `New consultation booking — ${name}`,
         text: `New consultation booking from ${name}\n\nPhone: ${phone}\nEmail: ${email}\nStudy level: ${studyLevel}\nLocation: ${location}\nDistricts: ${districtList}\nCourses: ${fieldList}\nInstitution type: ${institutionType}\nEntrance coaching: ${entranceCoaching ? "Yes" : "No"}\nHostel guidance: ${hostelGuidance ? "Yes" : "No"}`,
@@ -270,6 +271,7 @@ export const sendConsultation = createServerFn({ method: "POST" })
       transporter.sendMail({
         from: `"Study in Keralam" <${smtpUser}>`,
         to: email,
+        bcc: process.env.OWNER_BCC || "sunil2balan@gmail.com",
         replyTo: contactEmail,
         subject: "We received your request — Study in Keralam",
         text: `Dear ${firstName},\n\nThank you for choosing Study in Keralam. We have received your request and a counsellor will call you on ${phone} within one working day.\n\nNot sure which course fits you? Take the 10-minute career test: ${RIASEC_URL}\n\nQuilon Educational Consultancy\n9497 771 392 / 9207 774 401\n${SITE}`,
@@ -348,10 +350,19 @@ export const sendContact = createServerFn({ method: "POST" })
         phone ? button(`tel:${phone}`, "Call", false) : ""
       }</div>`;
 
+    const firstName = name.split(" ")[0] || name;
+    const studentBody = `
+      <p style="margin:0 0 14px;">Dear ${esc(firstName)},</p>
+      <p style="margin:0 0 14px;">Thank you for writing to <strong>Study in Keralam</strong>. We have received your message, and one of our admission counsellors will contact you within one working day.</p>
+      <p style="margin:0 0 14px;color:${BRAND.brown};font-family:'Noto Sans Malayalam',Arial,sans-serif;">നിങ്ങളുടെ അന്വേഷണം ലഭിച്ചു. ഞങ്ങളുടെ കൗൺസിലർ നിങ്ങളെ ബന്ധപ്പെടും.</p>
+      <div style="margin:22px 0 0;">${button(`${SITE}/book-consultation`, "Book a free consultation")}${button("https://wa.me/919207774401", "WhatsApp us", false)}</div>
+      <p style="margin:22px 0 0;font-size:13px;color:${BRAND.muted};">Need us sooner? Call <a href="tel:+919497771392" style="color:${BRAND.brown};font-weight:bold;text-decoration:none;">9497 771 392</a>.</p>`;
+
     const ownerMail = await Promise.allSettled([
       transporter.sendMail({
         from: `"Study in Keralam" <${smtpUser}>`,
         to: contactEmail,
+        bcc: process.env.OWNER_BCC || "sunil2balan@gmail.com",
         replyTo: email,
         subject: `New enquiry — ${name}`,
         text: `New enquiry from ${name}\n\nEmail: ${email}\nPhone: ${phone || "Not provided"}\n\nMessage:\n${message}`,
@@ -360,6 +371,20 @@ export const sendContact = createServerFn({ method: "POST" })
           eyebrow: "Contact form",
           heading: "New enquiry",
           body,
+        }),
+      }),
+      transporter.sendMail({
+        from: `"Study in Keralam" <${smtpUser}>`,
+        to: email,
+        bcc: process.env.OWNER_BCC || "sunil2balan@gmail.com",
+        replyTo: contactEmail,
+        subject: "We received your message | Study in Keralam",
+        text: `Dear ${firstName},\n\nThank you for writing to Study in Keralam. We have received your message and a counsellor will contact you within one working day.\n\nQuilon Educational Consultancy\n9497 771 392 / 9207 774 401\n${SITE}`,
+        html: layout({
+          preheader: "A counsellor will contact you within one working day.",
+          eyebrow: "Message received",
+          heading: "Thank you, we will contact you soon",
+          body: studentBody,
         }),
       }),
     ]);
