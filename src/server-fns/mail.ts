@@ -317,8 +317,8 @@ export const sendContact = createServerFn({ method: "POST" })
     const phone = cleanPhone(data.phone);
     const message = multiLine(data.message, 2000);
 
-    if (!name || !email || !message) {
-      throw new Error("Name, email, and message are required.");
+    if (!name || !email || !message || phone.replace(/[^0-9]/g, "").length < 7) {
+      throw new Error("Name, email, phone number and message are required.");
     }
     if (!validEmail(email)) {
       throw new Error("Please enter a valid email address.");
